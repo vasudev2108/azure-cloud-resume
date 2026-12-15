@@ -1,0 +1,6 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="20" fill="#080f1e"/>
+    <path d="M25 57a18 18 0 0 1 34-8 15 15 0 0 1 8 28H31a12 12 0 0 1-6-20z" fill="#38a5ff"/>
+    <text x="50" y="67" font-size="27" font-weight="bold" text-anchor="middle" fill="#080f1e">C</text>
+</svg>
