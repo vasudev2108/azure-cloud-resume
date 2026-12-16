@@ -1,51 +1,25 @@
 
-// ==============================
-// FOOTER YEAR
-// ==============================
+const visitorCountElement = document.getElementById("visitor-count");
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+async function updateVisitorCount() {
+    try {
+        const response = await fetch(
+            "https://func-cloud-resume-api-aqd4czcregbkafae.centralindia-01.azurewebsites.net/api/visitorCounter"
+        );
 
+        if (!response.ok) {
+            throw new Error("Visitor API returned an error");
+        }
 
-// ==============================
-// MOBILE NAVIGATION
-// ==============================
+        const data = await response.json();
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-// Close navigation after selecting a link
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-    });
-});
-
-
-
-// ==============================
-// TEMPORARY VISITOR COUNTER
-// ==============================
-
-function updateVisitorCount() {
-
-    const counterElement =
-        document.getElementById("visitor-count");
-
-    // Azure backend will be connected later.
-    counterElement.textContent = "Coming soon";
-
+        visitorCountElement.textContent = data.count;
+    } catch (error) {
+        console.error("Visitor counter error:", error);
+        visitorCountElement.textContent = "Unavailable";
+    }
 }
 
-updateVisitorCount();
-
+if (visitorCountElement) {
+    updateVisitorCount();
+}

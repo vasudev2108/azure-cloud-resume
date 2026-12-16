@@ -1,0 +1,14 @@
+
+{
+  "name": "cloud-resume-api",
+  "version": "1.0.0",
+  "description": "Azure Functions visitor counter API",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.9.0",
+    "@azure/functions": "^4.7.0"
+  }
+}
